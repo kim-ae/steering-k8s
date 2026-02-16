@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: docker-demo
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: "always"
+  port: 8081

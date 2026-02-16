@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: special-app
+spec:
+  selector:
+    matchLabels:
+      app: special-app
+  template:
+    metadata:
+      labels:
+        app: special-app
+    spec:
+      # nodeSelector:
+      #   app-type: "special"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                - key: "app-type"
+                  operator: "In"
+                  values: 
+                  - "special"
+                - key: "cpu"
+                  operator: "NotIn"
+                  values:
+                  - "high"
+      tolerations: 
+        - key: "app"
+          operator: "Equal"
+          value: "special"
+          effect: "NoSchedule"
+      containers:
+      - name: box
+        image: busybox:1.28
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        command:
+          - "sh"
+          - "-c"
+          - "while true; do echo \"hello\"; sleep 2; done;"

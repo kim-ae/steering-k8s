@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: special-app-spread
+spec:
+  replicas: 7
+  selector:
+    matchLabels:
+      app: special-app-spread
+  template:
+    metadata:
+      labels:
+        app: special-app-spread
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 5
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: special-app-spread
+      nodeSelector:
+         app-type: "special"
+      tolerations: 
+        - key: "app"
+          operator: "Equal"
+          value: "special"
+          effect: "NoSchedule"
+      containers:
+      - name: box
+        image: busybox:1.28
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        command:
+          - "sh"
+          - "-c"
+          - "while true; do echo \"hello\"; sleep 2; done;"

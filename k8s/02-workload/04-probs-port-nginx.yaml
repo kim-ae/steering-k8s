@@ -1,0 +1,84 @@
+apiVersion: v1
+data:
+  nginx-custom.conf: |-
+    server {
+        listen 9090;
+        server_name localhost;
+
+        location /healthcheck {
+            access_log   off;
+            return 200 "nginx OK\n";
+        }
+    }
+
+    server {
+        listen 8080;
+        server_name localhost;
+
+        location /my-path {
+            access_log   on;
+            return 200 "content OK\n";
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: nginx-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: nginx-pod
+  name: nginx-pod
+spec:
+  ports:
+    - name: app
+      port: 80
+      protocol: TCP
+      targetPort: app
+  selector:
+    app: nginx-pod
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probes-ports-nginx
+  labels:
+    app: nginx-pod
+spec:
+  volumes:
+    - name: folder
+      configMap:
+        name: nginx-config
+        items:
+          - key: nginx-custom.conf
+            path: nginx-custom.conf
+  containers:
+    - name: webapp
+      image: nginx:latest
+      volumeMounts:
+        - mountPath: /etc/nginx/conf.d/nginx-custom.conf
+          name: folder
+          subPath: nginx-custom.conf
+      livenessProbe: # Restarts the container if it fails
+        httpGet:
+          port: health
+          path: /healthcheck
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        successThreshold: 1
+        failureThreshold: 2
+      readinessProbe: # tell if the container is ready to receive traffic
+        exec:
+          command:
+            - "service"
+            - "nginx"
+            - "status"
+        failureThreshold: 3
+        periodSeconds: 1
+      ports: # exposed ports (the names are good for binding)
+        - name: health
+          containerPort: 9090
+        - name: app
+          containerPort: 8080

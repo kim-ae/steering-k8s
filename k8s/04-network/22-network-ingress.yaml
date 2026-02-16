@@ -1,0 +1,76 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: network-ingress
+spec:
+  rules:
+    - host: example.ingress.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: network-ingress
+                port:
+                  name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: network-ingress
+spec:
+  selector:
+    app: network-ingress
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+data:
+  nginx-custom.conf.template: |-
+    server {
+        listen 8080;
+        server_name localhost;
+
+        location /host {
+            access_log   on;
+            return 200 "host ${HOSTNAME}\n";
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: network-ingress
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: network-ingress
+spec:
+  selector:
+    matchLabels:
+      app: network-ingress
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: network-ingress
+    spec:
+      volumes:
+        - name: config
+          configMap:
+            name: network-ingress
+            items:
+              - key: nginx-custom.conf.template
+                path: nginx-custom.conf.template
+      containers:
+      - name: web-app
+        image: nginx:latest
+        ports:
+        - containerPort: 8080
+          name: web
+        volumeMounts:
+          - name: config
+            mountPath: /etc/nginx/templates/nginx-custom.conf.template
+            subPath: nginx-custom.conf.template

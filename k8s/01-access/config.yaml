@@ -1,0 +1,74 @@
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUU2VENDQXRHZ0F3SUJBZ0lSQVB6K3pZdGNJbkZEb2QyeEErdHVlVll3RFFZSktvWklodmNOQVFFTEJRQXcKRFRFTE1Ba0dBMVVFQXhNQ1kyRXdJQmNOTWpNd05qRTFNVE0xT1RJeldoZ1BNakExTXpBMk1UVXhOREE1TWpOYQpNQTB4Q3pBSkJnTlZCQU1UQW1OaE1JSUNJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBZzhBTUlJQ0NnS0NBZ0VBCm9XNE5wZ3ZNRzVFLzN6TDBVN2ZRMWhPb2s2RVRqM0ZBUFBINFF4eW8rNTlPYWU2d3ArRXk0MDVIQmp6TWl2VCsKV2t5SzVTeHdzVE1RUnkwYkhJdmVNUzZjZmpRVXcveVBlVkY4M1Yxc05FZ3I4OXB4SnhuN2xQY0JiL3ZlanRJOAorUjZZaXg2Q3kweDJnR2dyZkE3eEJWVEphTUdKYWpJTVREcVJEZGhwVWtDZzJvRDJzU3Y3RUJmZWZ0SW5MSm9KCkJMVEtjM0JocHl3K1JxU2tGeVBzczlRQ0FPU0VNYytUN0phOTU4alh5VTRnMXg5MEJIeEZodVJFRmVaV3FnWmsKVGsxMEhienpXSDNsU2E1cDY1Z1NacVVUN2VqNm1pRmFHTlRpSE8yOEI1R2FkeWtjSE9URjQ5aWxWM2lHYWhRUQovV09hWmVBdGRrRFAvV2NYRGh6RXpYSEhuMlRkVmtCUzZXSFZ5SFJBY1NwdHJ3Ym9IQUNCc0E1ZUg5VXRzeGhvCi9pR0owOGcxN3kxY1NuUUQvbXJSK1JmWkNZQzZmWlZlUlVFMjBSdC82M0pvWE1ZNng5eFBlVkJhMW9wMFBUamoKaGZrdnc5Tm14QklKOHRxd0xjRnpybTRvUS9qeUNLMUdvcDJMSnliaU9BM25oRVRFMkR1SFRiN3E0WHd6dWxoSQo1aVI2MVJ5RERwYkt1QU9DY24rS3RnZldhQzRFOTAzSUxMdEVPdmRKSlFnU2NHS2w5K2RsdktSamczY0hCSVJ6CitXTXIvWVVyU0ZIRWt4RzR4N2NVSkVHNFBwTDNUQzVpL05URmo3RFVQaDV5eHpVU2hUVkQ2VnFLMFIwNmUvWnEKc0cvYnppYTJvdFZENnBTYXUwclc5YktiZjIwbzNuS0s2N21IRS9WVldZMENBd0VBQWFOQ01FQXdEZ1lEVlIwUApBUUgvQkFRREFnS2tNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGQ21INlFJck15Qm8yRzcrCkRtNHlQZStMYllveU1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQ0FRQkkvMU5lWjB6RmgraTlsbHduVlhsbWhGaUoKaXhXR0w5WmxBbTEwRDR6aHJVT0ViVnRtRHltU0U2Y1p4K0xBenlmV1RQcExkSjBDWXdpdlV6N0QwMkZOd3p5ZgpWQklxcXhTSXE5dkFudGtkcXZGVVZpc0xtREFiZnFYcTMwUFZOcy9nS0toZk9wNks2YkptVTNMaTZVRWxvZjYrCk9IcGRieWNrUXVNa0lIMW5zQUx3UHNycUwxcnV4OWhRb2o3MWJ3KzBGZTBrQTRyVGhBSEp0bUNsaDhpMEN4N2EKQnpuVTk3ZElaUXB4d1g4UFpiVFZ5di9DQTdGV2dFdEd1Z05kdGkrMTloVGcvL0Q1K1RBMEtjdXZwczc2WXhKcQpHdFo1aDFEY1gwZ1JaOFBWZnBvMnJHdkF2aHg5MDJZQnhCa3RyNWJIODB3N25laGErYi9JRGl6Z1VuTlNOT3A5CjJTZ1d4QUZwd0NhRFdLaDFGTmp6NjB1SlV1RlZzK3YyZ2kxNThZQU9GWTJUaDQ0TXEvOFRHdzhldGtWMDhYcWoKT2xEaHZSYXdSMVJMTC9MMjJTSlBLUFNQT1BBZU43MmRXQ2Z3ekErZUdwU09BT3pyRDdwdmU2eEx4WktzNzlzZAprenJTZmlBejFXT2xDNFdMbGl4VmhhR2ZsNnVkSGsvVnhuYjlKd2dnWW4yRXF2VlBVSDNhVk9GUHdIVlYxR2I2ClNiWTlOTkRjMDF3WGlUNkhMaVJIcldOaWJOSXJuUytIcjNPeEZ0bUxhVm5WUUFVOGVWMTlOSTZpTXBFL2dxU2kKd3dyYVZ1SG9XNE5tYlZFN2RQVVBXMTdCLzVEUTJUbUNyeXMvMmNoWVExNmlhd1oxOUc0VW5QQVVhNmtHbWh5cQp6MDN6eG1lY01JUXlTV3RHSHc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+    server: https://kubility-test-f8nllo4i.hcp.westeurope.azmk8s.io:443
+  name: kubility-test
+- cluster:
+    certificate-authority: /home/escobar/.minikube/ca.crt
+    extensions:
+    - extension:
+        last-update: Wed, 29 May 2024 18:16:26 -03
+        provider: minikube.sigs.k8s.io
+        version: v1.33.1
+      name: cluster_info
+    server: https://192.168.49.2:8443
+  name: minikube
+contexts:
+- context:
+    cluster: kubility-test
+    user: kim.escobar
+  name: kim.escobar@kubility-test
+- context:
+    cluster: minikube
+    extensions:
+    - extension:
+        last-update: Wed, 15 May 2024 13:59:02 -03
+        provider: minikube.sigs.k8s.io
+        version: v1.33.1
+      name: context_info
+    namespace: awesome-system
+    user: lian
+  name: lian@minikube
+- context:
+    cluster: minikube
+    extensions:
+    - extension:
+        last-update: Wed, 29 May 2024 18:16:26 -03
+        provider: minikube.sigs.k8s.io
+        version: v1.33.1
+      name: context_info
+    namespace: default
+    user: minikube
+  name: minikube
+current-context: kim.escobar@kubility-labs
+kind: Config
+preferences: {}
+users:
+- name: kim.escobar
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - get-token
+      - --login
+      - azurecli
+      - --server-id
+      - 6dae42f8-4368-4678-94ff-3960e28e3630
+      command: kubelogin
+      env: null
+      installHint: |2
+
+        kubelogin is not installed which is required to connect to AAD enabled cluster.
+
+        To learn more, please go to https://aka.ms/aks/kubelogin
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: lian
+  user:
+    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNDRENCOGFBREFnRUNBaEF6QWpWS2pscndWZFMvdmVrbjQwUkRNQTBHQ1NxR1NJYjNEUUVCQ3dVQU1CVXgKRXpBUkJnTlZCQU1UQ20xcGJtbHJkV0psUTBFd0hoY05NalF3TlRFM01UazFOelF3V2hjTk1qUXdOVEU0TVRrMQpOelF3V2pBZU1RMHdDd1lEVlFRS0V3UmxaR2wwTVEwd0N3WURWUVFERXdSc2FXRnVNQ293QlFZREsyVndBeUVBCktIMi9ndEw0REFiRnEvakkyNmkyeW1ybXBMck9BYnN0RUZzRHR3OE16SUNqUmpCRU1CTUdBMVVkSlFRTU1Bb0cKQ0NzR0FRVUZCd01DTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVbUJ6bng1c1NERVlLaCtQdApIR0p6eVdqdkdrNHdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBSE1uMDNDTC9QWEdnRTBIV1ZIdEE2ekVVSm1xCnhVdit6TThuVWp1eldOY1R2M1M3cC9JTHh5Y3lNNVJhYjQwSlAydTJ5Q1hWV09WYjF4WURYTEVCUm5WaDdTZ3EKN25sVmowdkYvbEhxbGtRbEZiRElVekNPMzNRQ3lKU1A3djFVNzZFMEFpaEFLTjV3Znl4enpBTHF3V3RXNkdqQQpJWm93ZlNKTU5MdTlPc1E5MW96bmZIM21WSXV1WnUyaDc0MlVBcHhaNjRzNERtbTJZSDIyTGVxTkxFWnlNZFFDCjNTdHVMUUlUK0xhL2dFNitad3ZoYUlSR1dTZDdrSGRySzNLRzR6aElRK0F2VTM5a2thTnFTajZ1eFJ4ajdpSVgKYzhUZ04wVWN6bkdTeUVuNUVDbDlmbnQ1cTVDbDViZStoVnEwcGJYZnhXc3BrcS8zVzFNQ3hrcUVtdTQ9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    client-key-data: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1DNENBUUF3QlFZREsyVndCQ0lFSUJCK1oyQ2xJSjVGWlRMU21TS2tXT29BT1VJcTBMUXJhSkJ0NFBaRW1Jb28KLS0tLS1FTkQgUFJJVkFURSBLRVktLS0tLQo=
+- name: minikube
+  user:
+    client-certificate: /home/escobar/.minikube/profiles/minikube/client.crt
+    client-key: /home/escobar/.minikube/profiles/minikube/client.key

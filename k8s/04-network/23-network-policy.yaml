@@ -1,0 +1,148 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: test-network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: restricted-application
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: can-access
+    ports:
+    - protocol: TCP
+      port: 8080
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    - podSelector:
+        matchLabels:
+          app: can-access
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restricted-application
+spec:
+  selector:
+    app: restricted-application
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restricted-application
+  labels:
+    app: restricted-application
+spec:
+  selector:
+    matchLabels:
+      app: restricted-application
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: restricted-application
+    spec:
+      volumes:
+        - name: config
+          configMap:
+            name: network-policy
+            items:
+              - key: nginx-custom.conf.template
+                path: nginx-custom.conf.template
+      containers:
+        - name: restricted-application
+          image: nginx
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128M
+            limits:
+              memory: 128M
+          volumeMounts:
+          - name: config
+            mountPath: /etc/nginx/templates/nginx-custom.conf.template
+            subPath: nginx-custom.conf.template
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: can-access
+spec:
+  selector:
+    app: can-access
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: can-access
+spec:
+  selector:
+    matchLabels:
+      app: can-access
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: can-access
+    spec:
+      volumes:
+        - name: config
+          configMap:
+            name: network-policy
+            items:
+              - key: nginx-custom.conf.template
+                path: nginx-custom.conf.template
+      containers:
+        - name: can-access
+          image: nginx
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128M
+            limits:
+              memory: 128M
+          volumeMounts:
+          - name: config
+            mountPath: /etc/nginx/templates/nginx-custom.conf.template
+            subPath: nginx-custom.conf.template
+---
+apiVersion: v1
+data:
+  nginx-custom.conf.template: |-
+    server {
+        listen 8080;
+        server_name localhost;
+
+        location /host {
+            access_log   on;
+            return 200 "host ${HOSTNAME}\n";
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: network-policy

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: simple-pod-node-select
+spec:
+  nodeName: multi-node-demo-m02
+  containers:
+    - name: hostpath-volume-container
+      image: debian:trixie-slim
+      command:
+        - "/bin/sh"
+        - "-c"
+        - "while true; do echo Hello from the host path volume; sleep 10; done;"

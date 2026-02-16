@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: annotaions
+  annotations:
+    mydomain.com/team: "team-pretty-cool"
+    mydomain.com/vcs: "github.com/my-cool-app"
+    some-application-domain/special-hint: "add-some-special-functionallity"
+spec:
+  selector:
+    matchLabels:
+      app: annotaions
+  template:
+    metadata:
+      labels:
+        app: annotaions
+    spec:
+      containers:
+      - name: annotaions
+        image: busybox:1.28
+        command:
+          - "sh"
+          - "-c"
+          - "while true; do echo \"hello\"; sleep 2; done;"

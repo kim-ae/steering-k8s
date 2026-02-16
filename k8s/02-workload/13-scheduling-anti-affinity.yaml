@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: special-app-affinity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: special-app-affinity
+  template:
+    metadata:
+      labels:
+        app: special-app-affinity
+    spec:
+      nodeSelector:
+         app-type: "special"
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                    - special-app-affinity
+              topologyKey: kubernetes.io/hostname
+      tolerations: 
+        - key: "app"
+          operator: "Equal"
+          value: "special"
+          effect: "NoSchedule"
+      containers:
+      - name: box
+        image: busybox:1.28
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        command:
+          - "sh"
+          - "-c"
+          - "while true; do echo \"hello\"; sleep 2; done;"

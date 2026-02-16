@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: file3
+data:
+  file3.txt: |-
+    file 3
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volumes-pod
+spec:
+  volumes:
+    - name: folder
+      emptyDir: {}
+    - name: host-var
+      hostPath:
+        path: /var
+    - name: file3
+      configMap:
+        name: file3
+        # items:
+        #   - key: file3.txt
+        #     path: file3.txt
+  containers:
+    - name: hostpath-volume-container
+      image: debian:trixie-slim
+      command:
+        - "/bin/sh"
+        - "-c"
+        - "while true; do echo Hello from the host path volume;  sleep 10; done;"
+      resources:
+        limits:
+          memory: 50Mi
+          cpu: 1000m # used only on special cases
+        requests:
+          cpu: 200m
+          memory: 50Mi
+      volumeMounts:
+        - name: folder
+          mountPath: /randomfolder
+        - name: host-var
+          mountPath: /mnt/host/var
+        - name: file3
+          mountPath: /mnt/files
+          #subPath: file3.txt

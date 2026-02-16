@@ -1,0 +1,60 @@
+apiVersion: v1
+data:
+  nginx-custom.conf.template: |-
+    server {
+        listen 8080;
+        server_name localhost;
+
+        location /host {
+            access_log   on;
+            return 200 "host ${HOSTNAME}\n";
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: service-clusterip
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    app: service-clusterip
+  ports:
+    - name: web
+      port: 80
+      targetPort: web
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-clusterip
+spec:
+  selector:
+    matchLabels:
+      app: service-clusterip
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: service-clusterip
+    spec:
+      volumes:
+        - name: config
+          configMap:
+            name: service-clusterip
+            items:
+              - key: nginx-custom.conf.template
+                path: nginx-custom.conf.template
+      containers:
+      - name: web-app
+        image: nginx:latest
+        ports:
+        - containerPort: 8080
+          name: web
+        volumeMounts:
+          - name: config
+            mountPath: /etc/nginx/templates/nginx-custom.conf.template
+            subPath: nginx-custom.conf.template

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-2
+spec:
+  selector:
+    matchLabels:
+      app: app-2
+  template:
+    metadata:
+      labels:
+        app: app-2
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: "minikube-multinode"
+      containers:
+      - name: app
+        image: busybox:1.28
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        command:
+          - "sh"
+          - "-c"
+          - "while true; do echo \"hello\"; sleep 2; done;"

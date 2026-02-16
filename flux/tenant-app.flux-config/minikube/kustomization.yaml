@@ -1,0 +1,5 @@
+namespace: tenant-app
+resources:
+  - example-java-springboot-webapp
+  - couple-services-example.flux.yaml
+  - namespace-resources

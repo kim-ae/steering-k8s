@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: envs
+data:
+  entrypoint.sh: |-
+    while true
+    do 
+      echo "This is CM_ENV_VAR: ${CM_ENV_VAR}"
+      echo "This is ENV_VAR: ${ENV_VAR}"
+      sleep 10
+    done
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-var
+data:
+  CM_ENV_VAR: "foo"
+---
+apiVersion: apps/v1
+kind: Pod
+metadata:
+  name: envs
+  labels:
+    app.kubernetes.io/instance: envs
+spec:
+  volumes:
+    - name: script
+      configMap:
+        name: envs
+  containers:
+    - name: generate-logs
+      image: busybox:1.28
+      command:
+        - "/bin/sh"
+        - "/mnt/scripts/entrypoint.sh"
+      volumeMounts:
+        - mountPath: /mnt/scripts
+          name: script
+          readOnly: true
+      env:
+        - name: ENV_VAR
+          value: bar
+      envFrom:
+        - configMapRef:
+            name: env-var
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
