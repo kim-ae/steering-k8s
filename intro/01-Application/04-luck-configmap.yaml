@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: luck-of-the-day-phrases
+  namespace: steering-k8s
+data:
+  phrases.txt: |
+    Today is a lucky day to start something new.
+    A small step now brings a big reward later.
+    Unexpected good news is heading your way.
+    Trust your instincts; they are sharper than usual.
+    Kindness you share today returns to you soon.
+    Fortune favors the bold today.
+    Your creativity will shine brightly.
+    A pleasant surprise awaits you.
+    Good things come to those who wait.
+    Your hard work will pay off soon.
+    Luck is on your side today.
+    New opportunities are opening for you.
+    Your patience will be rewarded.
+    Success is closer than you think.
+    Today brings positive energy your way.
+    You will inspire someone important.
+    Great things are happening for you.
+    Your timing is perfect today.
+    Abundance flows toward you.
+    Joy is just around the corner.
+    Your efforts will bear fruit.
+    A breakthrough moment is coming.
+    You are destined for greatness.
+    Good fortune smiles upon you.
+    Your dreams are within reach.
+    Today is your lucky day.
+    Wonderful news is heading your way.
+    You possess hidden talents waiting to emerge.
+    Success loves the prepared mind.
+    Your next chapter will be amazing.
+    Miracles happen when you believe.
+    A true friend will stand by you.
+    Your potential is limitless.
+    Blessings surround you always.
+    You are stronger than you know.
+    Today brings clarity and purpose.
+    Your voice matters and will be heard.
+    Progress is being made quietly.
+    You will find what you seek.
+    Happiness is your natural state.
+    Your influence is growing.
+    A door opens when another closes.
+    You are worthy of great things.
+    Today, luck multiplies your efforts.
+    Your journey leads to fulfillment.
+    Better days are coming soon.
+    You will overcome any challenge.
+    Your courage will be tested and proven.
+    Serendipity works in your favor.
+    You attract positive circumstances.
+    Today marks a turning point.
+    Your wisdom guides others.
+    Good vibes follow you everywhere.
+    You will achieve your goals.
+    Luck dances in your direction.
+    Your heart's desire grows closer.
+    Success builds upon your foundation.
+    You will find unexpected treasure.
+    Today brings gentle strength.
+    Your path illuminates ahead.
+    A connection strengthens today.
+    You inspire confidence in others.
+    Your timing aligns with destiny.
+    Fortune recognizes your efforts.
+    You will reach your peak.
+    Today sparkles with possibility.
+    Your next step is the right one.
+    Blessings multiply when shared.
+    You hold the key to your future.
+    A promise will be kept for you.
+    Your belief creates reality.
+    Success whispers your name today.
+    You will find your answer.
+    Luck embraces you with open arms.
+    Today, magic is within reach.
+    Your best self emerges now.
+    Future rewards await your arrival.
+    You are exactly where you need to be.
+    Today brings renewal and hope.
+    Your victory is written in the stars.
+    Prosperity flows through your life.
+    You will discover something valuable.

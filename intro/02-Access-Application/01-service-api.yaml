@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: luck-of-the-day-api
+  namespace: steering-k8s
+  labels:
+    app: luck-of-the-day-api
+spec:
+  selector:
+    app: luck-of-the-day-api
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  type: ClusterIP

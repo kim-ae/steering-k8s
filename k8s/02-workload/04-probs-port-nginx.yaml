@@ -25,22 +25,6 @@ metadata:
   name: nginx-config
 ---
 apiVersion: v1
-kind: Service
-metadata:
-  labels:
-    app: nginx-pod
-  name: nginx-pod
-spec:
-  ports:
-    - name: app
-      port: 80
-      protocol: TCP
-      targetPort: app
-  selector:
-    app: nginx-pod
-  type: ClusterIP
----
-apiVersion: v1
 kind: Pod
 metadata:
   name: probes-ports-nginx

@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luck-of-the-day
+  namespace: steering-k8s
+  labels:
+    app: luck-of-the-day
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: luck-of-the-day
+  template:
+    metadata:
+      labels:
+        app: luck-of-the-day
+    spec:
+      containers:
+        - name: luck-of-the-day
+          image: docker.io/kimae09/luck-of-the-day-frontend:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: mgmt
+              containerPort: 9090
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: production
+            - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+              value: /config/
+            - name: SERVER_SERVLET_CONTEXT_PATH
+              value: /luck-of-the-day
+          volumeMounts:
+            - name: app-config
+              mountPath: /config/application-production.properties
+              subPath: application-production.properties
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: mgmt
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: mgmt
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: app-config
+          configMap:
+            name: luck-of-the-day-config

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luck-of-the-day-api
+  namespace: steering-k8s
+  labels:
+    app: luck-of-the-day-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: luck-of-the-day-api
+  template:
+    metadata:
+      labels:
+        app: luck-of-the-day-api
+    spec:
+      containers:
+        - name: luck-of-the-day-api
+          image: docker.io/kimae09/luck-of-the-day-api:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CONTEXT_PATH
+              value: /api
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: phrases-config
+              mountPath: /app/phrases.txt
+              subPath: phrases.txt
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+      volumes:
+        - name: phrases-config
+          configMap:
+            name: luck-of-the-day-phrases
